@@ -37,7 +37,7 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Clear Picture with Soft Glass Backdrop Blur */
+  /* Clear Picture Background */
   .bg-image{
     position:fixed;
     inset: -10px;
@@ -49,7 +49,6 @@
     pointer-events:none;
   }
 
-  /* Neutral Dark Overlay for Pure Contrast */
   .bg-overlay{
     position:fixed;
     inset:0;
@@ -58,7 +57,7 @@
     pointer-events:none;
   }
 
-  /* Pure Monochrome Glassmorphism */
+  /* Pure Glassmorphism Styling */
   .glass{
     position:relative;
     background: var(--ios-glass-fill);
@@ -68,7 +67,6 @@
     box-shadow: var(--ios-glass-shadow);
     isolation: isolate;
     transform: translateZ(0);
-    will-change: transform, opacity;
   }
   .glass::before{
     content:"";
@@ -97,11 +95,11 @@
     min-height: 100vh;
   }
 
-  /* 120Hz Hardware Accelerated Scroll Reveal */
+  /* Smooth 120Hz Hardware Accelerated Scroll Reveal */
   .reveal-on-scroll {
     opacity: 0;
     transform: translate3d(0, 24px, 0);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform, opacity;
   }
   .reveal-on-scroll.visible {
@@ -161,18 +159,10 @@
     align-items:center;
     justify-content:center;
     padding: 10px 0;
-    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), margin 0.4s ease;
-    max-height: 400px;
-    overflow:hidden;
-    will-change: transform, opacity, max-height;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
   .seal-stage.opened{
-    opacity:0;
-    transform: translate3d(0, -10px, 0) scale3d(0.92, 0.92, 1);
-    max-height:0;
-    margin:0;
-    padding:0;
-    pointer-events:none;
+    display: none;
   }
   .section-title{
     font-size: 1.6rem;
@@ -189,32 +179,38 @@
     font-weight: 600;
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
   }
+
+  /* Full Glassmorphism Envelope Seal Button */
   .seal-btn{
-    width: 112px;
-    height: 112px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     display:flex;
     align-items:center;
     justify-content:center;
     cursor:pointer;
-    border: 1px solid var(--ios-glass-border);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(25px) saturate(140%);
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.3);
     padding:0;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.2s ease, background 0.2s ease;
     will-change: transform;
   }
   .seal-btn:active{ transform: scale3d(0.92, 0.92, 1); }
   .seal-btn .seal-heart{
     position:relative;
     z-index:2;
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     color: #FFFFFF;
-    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
   }
   .seal-btn .seal-ring{
     position:absolute;
     inset:-8px;
     border-radius:50%;
-    border: 1px solid rgba(255,255,255,0.4);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     z-index:1;
   }
   .tap-hint{
@@ -226,21 +222,17 @@
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
   }
 
+  /* Non-glitching Reveal Container */
   .reveal-content{
-    max-height:0;
-    overflow:hidden;
-    opacity:0;
+    display: none;
+    opacity: 0;
     transform: translate3d(0, 20px, 0);
-    transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), 
-                opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), 
-                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity, max-height;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .reveal-content.show{
-    max-height: 4000px;
-    opacity:1;
+    display: block;
+    opacity: 1;
     transform: translate3d(0, 0, 0);
-    margin-top: 10px;
     margin-bottom: 60px;
   }
 
@@ -254,7 +246,7 @@
     padding: 12px 12px 24px;
     border-radius: 28px;
     transform: rotate(var(--tilt, -2deg)) translateZ(0);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     background: rgba(255, 255, 255, 0.15);
     will-change: transform;
   }
@@ -346,13 +338,9 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .music-btn:active{ transform: scale3d(0.92, 0.92, 1); }
-  .music-btn:focus-visible, button:focus-visible, a:focus-visible{
-    outline: 2px solid rgba(255, 255, 255, 0.8);
-    outline-offset: 2px;
-  }
 
   footer{
     text-align:center;
@@ -380,7 +368,7 @@
     <div class="seal-stage" id="sealStage">
       <h2 class="section-title">Open When You're Ready</h2>
       <p class="section-kicker">Tap the envelope</p>
-      <button class="seal-btn glass" id="envelope" aria-label="Open to reveal letter and photos">
+      <button class="seal-btn" id="envelope" aria-label="Open to reveal letter and photos">
         <span class="seal-ring"></span>
         <span class="seal-heart">✉️</span>
       </button>
@@ -410,34 +398,34 @@
         <p>
           here's to four wonderful months down, and many more memories together, mahal na mahal kita babiii, iloveeeyouuusoomuchh🥹🥹
         </p>
-        <div class="signature">— always yours</div>
+        <div class="signature">— Max🫶</div>
       </div>
 
       <!-- GALLERY -->
       <div class="gallery">
         <div class="polaroid glass reveal-on-scroll">
           <div class="frame">
-            <img src="photo1.jpg" alt="our first date">
+            <img src="photo1.jpg" alt="Blehh😝">
           </div>
-          <div class="caption">our first date</div>
+          <div class="caption">Blehh😝</div>
         </div>
         <div class="polaroid glass reveal-on-scroll">
           <div class="frame">
-            <img src="photo2.jpg" alt="that random tuesday">
+            <img src="photo2.jpg" alt="kiss ko yan">
           </div>
-          <div class="caption">that random tuesday</div>
+          <div class="caption">kiss ko yan</div>
         </div>
         <div class="polaroid glass reveal-on-scroll">
           <div class="frame">
-            <img src="photo3.jpg" alt="my favorite smile">
+            <img src="photo3.jpg" alt="🫠🫠">
           </div>
-          <div class="caption">my favorite smile</div>
+          <div class="caption">🫠🫠</div>
         </div>
         <div class="polaroid glass reveal-on-scroll">
           <div class="frame">
-            <img src="photo4.jpg" alt="us, always">
+            <img src="photo4.jpg" alt="angg cuteee💔💔">
           </div>
-          <div class="caption">us, always</div>
+          <div class="caption">angg cuteee💔💔</div>
         </div>
       </div>
 
@@ -455,7 +443,6 @@
 <audio id="bgMusic" loop src="music.mp3"></audio>
 
 <script>
-  // Audio controls
   const btn = document.getElementById('musicBtn');
   const label = document.getElementById('musicLabel');
   const audio = document.getElementById('bgMusic');
@@ -483,10 +470,9 @@
     toggleAudio();
   });
 
-  // Intersection Observer for 120Hz smooth reveal
   const observerOptions = {
     threshold: 0.1,
-    rootMargin: "0px 0px -40px 0px"
+    rootMargin: "0px 0px -20px 0px"
   };
 
   const observer = new IntersectionObserver((entries) => {
@@ -497,30 +483,6 @@
     });
   }, observerOptions);
 
-  // 120Hz Optimized requestAnimationFrame Scroll Function
-  function smoothScrollTo(element, duration = 600) {
-    const targetPosition = element.getBoundingClientRect().top + window.pageYOffset;
-    const startPosition = window.pageYOffset;
-    const distance = targetPosition - startPosition;
-    let startTime = null;
-
-    function animation(currentTime) {
-      if (startTime === null) startTime = currentTime;
-      const timeElapsed = currentTime - startTime;
-      const progress = Math.min(timeElapsed / duration, 1);
-      
-      const ease = 1 - Math.pow(1 - progress, 3);
-      
-      window.scrollTo(0, startPosition + (distance * ease));
-      if (timeElapsed < duration) {
-        requestAnimationFrame(animation);
-      }
-    }
-
-    requestAnimationFrame(animation);
-  }
-
-  // Envelope interaction
   const envelope = document.getElementById('envelope');
   const sealStage = document.getElementById('sealStage');
   const revealContent = document.getElementById('revealContent');
@@ -536,16 +498,13 @@
     }
 
     sealStage.classList.add('opened');
+    revealContent.classList.add('show');
     
-    setTimeout(() => {
-      revealContent.classList.add('show');
-      
+    // Trigger scroll reveal observers smoothly
+    requestAnimationFrame(() => {
+      revealContent.style.opacity = '1';
       document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
-
-      setTimeout(() => {
-        smoothScrollTo(revealContent, 600);
-      }, 100);
-    }, 250);
+    });
   });
 </script>
 
