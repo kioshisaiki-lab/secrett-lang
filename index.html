@@ -274,11 +274,12 @@
     margin-top: 18px;
   }
 
+  /* Updated Music Bar CSS to hide initially */
   .music-bar{
     position: fixed;
     bottom: 24px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(20px);
     z-index: 10;
     border-radius: 999px;
     padding: 8px 18px 8px 10px;
@@ -294,7 +295,22 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.3);
+    
+    /* Hide on load */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.4s ease;
   }
+
+  /* Show class toggled by Javascript */
+  .music-bar.show{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
   .music-btn{
     width: 36px;
     height: 36px;
@@ -394,7 +410,7 @@
 </div>
 
 <!-- ============ MUSIC PLAYER ============ -->
-<div class="music-bar">
+<div class="music-bar" id="musicBar">
   <button class="music-btn" id="musicBtn" aria-label="Play background music">▶</button>
   <span id="musicLabel">tap to play our song</span>
 </div>
@@ -404,6 +420,7 @@
   const btn = document.getElementById('musicBtn');
   const label = document.getElementById('musicLabel');
   const audio = document.getElementById('bgMusic');
+  const musicBar = document.getElementById('musicBar');
   let playing = false;
 
   function toggleAudio() {
@@ -441,6 +458,7 @@
 
     sealStage.classList.add('opened');
     revealContent.classList.add('show');
+    musicBar.classList.add('show'); // Ito ang magpapalabas ng player
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
