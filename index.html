@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Happy 4th Monthsary Babii💗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@
     background: #000; 
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    height: 100%;
   }
 
   body{
@@ -37,38 +38,51 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Clear Picture Background */
+  /* Fixed Background Jitter/Movement Fix */
   .bg-image{
-    position:fixed;
-    inset: -10px;
-    z-index:0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Dynamic Viewport Fix */
+    z-index: 0;
     background: url('background.jpg') center/cover no-repeat;
     filter: blur(6px) brightness(0.75);
-    transform: scale(1.03);
-    pointer-events:none;
+    transform: scale(1.05) translateZ(0); /* Lock layer to GPU */
+    -webkit-transform: scale(1.05) translateZ(0);
+    will-change: transform;
+    pointer-events: none;
   }
 
   .bg-overlay{
-    position:fixed;
-    inset:0;
-    z-index:0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 0;
     background: rgba(0, 0, 0, 0.25);
-    pointer-events:none;
+    pointer-events: none;
   }
 
-  /* Pure Glassmorphism Styling - Mobile WebKit Fixes Applied */
+  /* Anti-Glitch Glassmorphism Styling */
   .glass{
-    position:relative;
+    position: relative;
     background: var(--ios-glass-fill);
     backdrop-filter: blur(20px) saturate(120%);
     -webkit-backdrop-filter: blur(20px) saturate(120%);
     border: 1px solid var(--ios-glass-border);
     box-shadow: var(--ios-glass-shadow);
-    /* Prevents backdrop filter tile artifacting on scroll */
+    
+    /* Hardware acceleration & anti-flicker fixes */
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-    transform: translateZ(0);
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
   }
+
   .glass::before{
     content:"";
     position:absolute;
@@ -96,15 +110,16 @@
     min-height: 100vh;
   }
 
-  /* Stable Scroll Fade In */
+  /* Smooth GPU-based Scroll Fade */
   .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translate3d(0, 15px, 0);
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform;
   }
   .reveal-on-scroll.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 
   .hero{
@@ -302,7 +317,8 @@
     position: fixed;
     bottom: 24px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
+    -webkit-transform: translate3d(-50%, 0, 0);
     z-index: 5;
     border-radius: 999px;
     padding: 8px 18px 8px 10px;
